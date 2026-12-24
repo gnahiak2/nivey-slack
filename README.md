@@ -1,13 +1,10 @@
-# NovaBot - Slack ![IMG](https://hackatime-badge.hackclub.com/U08RJ1PEM7X/novabot-slack)
-Nova's personal bot for Slack! \
-This project was made for Hack Club [Flavortown](https://flavortown.hackclub.com)! \
-<a href="https://notbyai.fyi" target="_blank">
-  <img src="https://raw.githubusercontent.com/aelithron/novabot-slack/refs/heads/main/not-by-ai.svg" alt="Developed by a human, not by AI!">
-</a>
+# nivey
+Kaihangs's personal bot for Slack! \
+
 
 ## Features
 ### Daily Recaps
-The bot automatically posts a public message for me to talk about how my day went. It also automatically shows my status from [Universal Status](https://status.novatea.dev), a previous project of mine. \
+The bot automatically posts a public message for me to talk about how my day went. It also automatically shows my status from [Universal Status](https://status.novatea.dev), a previous project of novas. \
 Once I respond to the public recap and mark it as done, it automatically posts a message in my private channel for me to give a more detailed recap. \
 The bot also reminds me 10 minutes before a recap, so I can prepare and send it on time.
 ### Channel Requests
@@ -70,8 +67,3 @@ docker run -d \
   ghcr.io/aelithron/novabot-slack:latest
 ```
 4. Edit the config file to match your details. This should automatically generate when you start the bot for the first time.
-## Showcase
-![IMG](https://github.com/aelithron/novabot-slack/blob/main/extras/showcase.png)
-![IMG](https://github.com/aelithron/novabot-slack/blob/main/extras/showcase2.png)
-
-*Want to check out the Discord version? [NovaBot Discord](https://github.com/aelithron/novabot)*
