@@ -1,20 +1,27 @@
-FROM node:24-alpine
-USER root
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
-RUN mkdir /pnpm
-RUN apk update && apk add --no-cache libc6-compat
-RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
+# Build stage: compile a standalone binary for the platform being built.
+FROM oven/bun:1.5.0-alpine AS build
+WORKDIR /app
 
 COPY package.json ./
-COPY pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile
-COPY src/ ./src/
+COPY bun.lock ./
+RUN bun install --frozen-lockfile --production
+
 COPY tsconfig.json ./
+COPY src/ ./src/
+RUN bun run build
+
+# Runtime stage: the compiled binary needs only the musl runtime libraries.
+# alpine:3.24 is the Alpine release oven/bun:1.5.0-alpine is based on.
+FROM alpine:3.24
+USER root
+WORKDIR /
+
+RUN apk add --no-cache libgcc libstdc++
+
+COPY --from=build /app/dist/nivey-slack /usr/local/bin/nivey-slack
 COPY example.config.json ./
-RUN pnpm run build
 
 EXPOSE 3000
 ENV PORT=3000
 LABEL org.opencontainers.image.source="https://github.com/gnahiak2/nivey-slack"
-CMD ["node", "dist/index.js"]
+CMD ["nivey-slack"]

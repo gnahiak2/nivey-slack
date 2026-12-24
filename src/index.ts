@@ -1,5 +1,4 @@
 import { App, SocketModeReceiver } from "@slack/bolt";
-import dotenv from "dotenv";
 import dailyRecap, { privateRecap } from "./recaps.js";
 import type { Config } from "./utils/config.js";
 import * as z from "zod";
@@ -12,7 +11,6 @@ import { isCheesy } from "./utils/cheese.js";
 let app: App;
 let config: z.Infer<typeof Config>;
 async function startApp() {
-  dotenv.config({ quiet: true });
   let isConnected = () => true;
   if (!process.env.SLACK_BOT_TOKEN) throw new Error('"SLACK_BOT_TOKEN" environment variable is missing!');
   if (process.env.SOCKET_MODE === "true") {

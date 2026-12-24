@@ -2,11 +2,10 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"type": "npm",
-			"script": "dev",
+			"type": "shell",
+			"command": "bun run dev",
 			"problemMatcher": [],
-			"label": "npm: dev",
-			"detail": "tsx src/index.ts"
+			"label": "bun: dev"
 		}
 	]
 }
