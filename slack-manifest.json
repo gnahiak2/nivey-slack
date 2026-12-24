@@ -1,9 +1,9 @@
 {
     "display_information": {
-        "name": "nivey",
+        "name": "Nivey",
         "description": "kaihang's personal bot! :3",
         "background_color": "#923ac2",
-        "long_description": "nivey is kaihang's personal bot! it has many cool features, including:\r\n- daily recaps (both public and private)\r\n- requesting to join a private channel\r\n\r\ngithub: https://github.com/gnahiak2/nivey-slack\r\npfp: https://picrew.me/image_maker/1904634"
+        "long_description": "Nivey is kaihang's personal bot! it has many cool features, including:\r\n- daily recaps (both public and private)\r\n- requesting to join a private channel\r\n\r\ngithub: https://github.com/gnahiak2/nivey-slack\r\npfp: https://picrew.me/image_maker/1904634"
     },
     "features": {
         "bot_user": {
@@ -12,7 +12,7 @@
         },
         "slash_commands": [
             {
-                "command": "/spacetime",
+                "command": "/doing-something",
                 "description": "Ask to join Kaihang's private channel",
                 "should_escape": false
             }
