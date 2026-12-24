@@ -9,10 +9,6 @@ Once I respond to the public recap and mark it as done, it automatically posts a
 The bot also reminds me 10 minutes before a recap, so I can prepare and send it on time.
 ### Channel Requests
 A command (by default `/spacetime`) lets users request to join my private channel. This was inspired by join workflows in the Hack Club Slack, but mine has the ability to deny channel invites as well. It also doesn't allow users already in the channel to request to join it (which just produces unnecessary messages).
-### Ping Reminders
-People use user groups a lot in Slack personal channels. However, if people reply to a user group ping, it pings everyone again. This can quickly get annoying, so the bot will tell people to not thread on user group mentions through an ephemeral ("only visible to you") message.
-### Automatic Threadable Messages
-Somewhat in the same vein, if anyone in a channel with the bot pings a user group and includes the thread (🧵) emoji, the bot will send a message below that can be safely threaded on. This helps make threading easier, and makes it harder for people to forget and ping the entire user group again.
 ### Member Greeter
 When someone joins my channel, the bot welcomes them publicly, adds them to my user group so I can ping them, and sends them an ephemeral ("only visible to you") message with a link to my rules and an "Opt out of pings" button that removes them from the group. It also says goodbye when someone leaves. This is configured under `memberGreeter` (`channel`, `pingGroup`, and `rulesUrl`); the ping group and rules link can each be `null`, and leaving the section out or setting it to `null` disables the feature.
 ### Slack ID Replies
