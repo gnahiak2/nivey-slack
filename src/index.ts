@@ -1,4 +1,4 @@
-import { App } from "@slack/bolt";
+import { App, SocketModeReceiver } from "@slack/bolt";
 import dotenv from "dotenv";
 import dailyRecap, { privateRecap } from "./recaps.js";
 import type { Config } from "./utils/config.js";
@@ -7,19 +7,22 @@ import loadConfig from "./utils/config.js";
 import { Cron } from "croner";
 import registerMemberHandlers from "./members.js";
 import startHeartbeat from "./utils/heartbeat.js";
+import { isCheesy } from "./utils/cheese.js";
 
 let app: App;
 let config: z.Infer<typeof Config>;
 async function startApp() {
   dotenv.config({ quiet: true });
+  let isConnected = () => true;
   if (!process.env.SLACK_BOT_TOKEN) throw new Error('"SLACK_BOT_TOKEN" environment variable is missing!');
   if (process.env.SOCKET_MODE === "true") {
     if (!process.env.SLACK_APP_TOKEN) throw new Error('"SLACK_APP_TOKEN" environment variable is missing (and Socket Mode is on)!');
+    const receiver = new SocketModeReceiver({ appToken: process.env.SLACK_APP_TOKEN });
     app = new App({
       token: process.env.SLACK_BOT_TOKEN,
-      socketMode: true,
-      appToken: process.env.SLACK_APP_TOKEN,
+      receiver,
     });
+    isConnected = () => receiver.client.websocket?.isActive() ?? false;
   } else {
     if (!process.env.SLACK_SIGNING_SECRET) throw new Error('"SLACK_SIGNING_SECRET" environment variable is missing (and Socket Mode is off)!');
     app = new App({
@@ -38,6 +41,17 @@ async function startApp() {
   if (config.slackIdReplies) app.message(/\bslack id\b/i, async ({ message, say }) => {
     if (message.type === "message" && message.subtype === undefined && !message.bot_id && message.user) {
       await say(`Here's your slack id: ${message.user}!`);
+    }
+  });
+  const cheeseReaction = config.cheeseReaction;
+  if (cheeseReaction) app.message(/cheese/i, async ({ message, client }) => {
+    if (message.type !== "message" || message.subtype !== undefined || message.bot_id) return;
+    if (!isCheesy(message.text)) return;
+    try {
+      await client.reactions.add({ channel: message.channel, timestamp: message.ts, name: cheeseReaction });
+    } catch (error: unknown) {
+      if (typeof error === "object" && error !== null && "data" in error && typeof error.data === "object" && error.data !== null && "error" in error.data && error.data.error === "already_reacted") return;
+      app.logger.error(`couldn't add the :${cheeseReaction}: reaction to ${message.ts}!\n${error}`);
     }
   });
   app.action("public_daily_recap", async ({ action, ack, body, client }) => {
@@ -141,7 +155,7 @@ async function startApp() {
   });
   if (config.recaps.reminderCron) new Cron(config.recaps.reminderCron, { timezone: config.owner.timezone }, async () => { await app.client.chat.postMessage({ channel: config.owner.userID, text: `hii ${config.owner.name}! your daily recap is in 10 minutes, you may want to get ready to send it!` }); });
   if (config.recaps.cron) new Cron(config.recaps.cron, { timezone: config.owner.timezone }, async () => await dailyRecap(app));
-  startHeartbeat(app);
+  startHeartbeat(app, isConnected);
 }
 startApp();
 export function getApp() { return app; }

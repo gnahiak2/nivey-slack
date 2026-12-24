@@ -28,7 +28,8 @@ export const Config = z.object({
     pingGroup: z.string().nullable(),
     rulesUrl: z.string().nullable()
   }).nullable().default(null),
-  slackIdReplies: z.boolean().default(true)
+  slackIdReplies: z.boolean().default(true),
+  cheeseReaction: z.string().nullable().default("let-us-cheese")
 });
 export default async function loadConfig(): Promise<z.Infer<typeof Config>> {
   const configPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../config/config.json');

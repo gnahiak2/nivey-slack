@@ -14,8 +14,10 @@ A command (by default `/spacetime`) lets users request to join my private channe
 When someone joins my channel, the bot welcomes them publicly, adds them to my user group so I can ping them, and sends them an ephemeral ("only visible to you") message with a link to my rules and an "Opt out of pings" button that removes them from the group. It also says goodbye when someone leaves. This is configured under `memberGreeter` (`channel`, `pingGroup`, and `rulesUrl`); the ping group and rules link can each be `null`, and leaving the section out or setting it to `null` disables the feature.
 ### Slack ID Replies
 If anyone sends a message containing "slack id", the bot replies with their Slack user ID. This is on by default, and can be turned off with `slackIdReplies: false` in the config.
+### Cheese Reactions
+The bot adds the `:let-us-cheese:` reaction to any message containing "cheese" (any case, including words like "cheeseburger") in channels it has joined. The emoji name is set with `cheeseReaction` in the config (no colons), the emoji must exist in the workspace, and setting it to `null` turns the feature off. It is on by default.
 ### Heartbeat
-If the `UPPIES_PUSH_URL` environment variable is set, the bot requests that URL every 60 seconds, so an uptime monitor can tell when it stops responding.
+If the `UPPIES_PUSH_URL` environment variable is set, the bot requests that URL once at startup and then every 60 seconds, so an uptime monitor can tell when it stops responding. In Socket Mode it only does so while the Slack connection is up, so the monitor also notices when the bot is running but has lost Slack.
 ## Usage
 Right now, you can use the bot in [#novabot-playground](https://hackclub.enterprise.slack.com/archives/C0ADSBWENAY) if you are in the Hack Club Slack.
 ### Self-Hosting

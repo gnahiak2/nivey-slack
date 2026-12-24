@@ -22,5 +22,6 @@
     "pingGroup": "S0BFYQCUVK6",
     "rulesUrl": "https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0BLFDU718Q"
   },
-  "slackIdReplies": true
+  "slackIdReplies": true,
+  "cheeseReaction": "let-us-cheese"
 }
