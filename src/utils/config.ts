@@ -12,7 +12,7 @@ export const Config = z.object({
     timezone: z.string()
   }),
   channels: z.object({
-    primary: z.string(),
+    primary: z.string().nullable(),
     secondary: z.string().nullable()
   }),
   recaps: z.object({

@@ -1,19 +1,19 @@
 {
   "owner": {
-    "userID": "U08RJ1PEM7X",
-    "name": "nova",
-    "email": "aelithron@gmail.com",
-    "timezone": "America/Denver"
+    "userID": "U08EGTXVCFR",
+    "name": "kaihang",
+    "email": null,
+    "timezone": "Asia/Singapore"
   },
   "channels": {
-    "primary": "C0ADSBWENAY",
-    "secondary": "C0ADRH7KXN1"
+    "primary": null,
+    "secondary": "C0B4W8S1N3Z"
   },
   "recaps": {
-    "cron": "0 30 22 * * *",
-    "reminderCron": "0 20 22 * * *",
-    "primaryPing": "S0AEHJ45EHE",
-    "secondaryPing": "S0AEHJ45EHE"
+    "cron": "0 0 21 * * *",
+    "reminderCron": "0 50 20 * * *",
+    "primaryPing": null,
+    "secondaryPing": "S0BFYQCUVK6"
   },
   "secondaryChannelCommand": "/spacetime",
   "autoApproveJoinRequests": false,
