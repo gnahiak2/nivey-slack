@@ -15,7 +15,7 @@
     "primaryPing": null,
     "secondaryPing": "S0BFYQCUVK6"
   },
-  "secondaryChannelCommand": "/spacetime",
+  "secondaryChannelCommand": "/do-something",
   "autoApproveJoinRequests": false,
   "memberGreeter": {
     "channel": "C0B4W8S1N3Z",
