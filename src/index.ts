@@ -105,7 +105,7 @@ async function startApp() {
       return;
     }
     await client.chat.postMessage({
-      channel: config.channels.secondary, text: `hey <@${config.owner.userID}>! <@${command.user_id}> is requesting to join <#${config.channels.secondary}>.`, blocks: [
+      channel: config.owner.userID, text: `hey <@${config.owner.userID}>! <@${command.user_id}> is requesting to join <#${config.channels.secondary}>.`, blocks: [
         { type: "section", text: { type: "mrkdwn", text: `hey <@${config.owner.userID}>! <@${command.user_id}> is requesting to join <#${config.channels.secondary}>.` } },
         {
           type: "actions", elements: [
@@ -138,17 +138,17 @@ async function startApp() {
       try {
         await client.conversations.invite({ channel: config.channels.secondary, users: action.value });
       } catch (e) {
-        app.logger.error(`couldn't invite ${action.value} to ${body.channel!.id}!\n${e}`);
+        app.logger.error(`couldn't invite ${action.value} to ${config.channels.secondary}!\n${e}`);
         await client.chat.postEphemeral({ text: "error adding the user to the channel :(", channel: body.channel!.id, user: body.user.id });
         return;
       }
       blocks.push({ type: "section", text: { type: "mrkdwn", text: ":white_check_mark: _the door creaks open..._" } });
       await client.chat.update({ channel: body.channel!.id, ts: body.message!.ts, blocks });
-      await client.chat.postMessage({ channel: action.value, text: `_the door creaks open..._\nyou have been allowed into <#${body.channel!.id}>!` });
+      await client.chat.postMessage({ channel: action.value, text: `_the door creaks open..._\nyou have been allowed into <#${config.channels.secondary}>!` });
     } else if (body.actions[0]?.action_id === "spacetime_reject") {
       blocks.push({ type: "section", text: { type: "mrkdwn", text: ":x: _the door remains locked..._" } });
       await client.chat.update({ channel: body.channel!.id, ts: body.message!.ts, blocks });
-      await client.chat.postMessage({ channel: action.value, text: `_you try the knob, but it doesn't budge..._\nsorry, but your request to join <#${body.channel!.id}> (${config.owner.name}'s private channel) was denied.` });
+      await client.chat.postMessage({ channel: action.value, text: `_you try the knob, but it doesn't budge..._\nsorry, but your request to join <#${config.channels.secondary}> (${config.owner.name}'s private channel) was denied.` });
     } else app.logger.error(`action ${body.actions[0]?.action_id} was not either of the intended values (spacetime_allow or spacetime_reject)!`);
   });
   if (config.recaps.reminderCron) new Cron(config.recaps.reminderCron, { timezone: config.owner.timezone }, async () => { await app.client.chat.postMessage({ channel: config.owner.userID, text: `hii ${config.owner.name}! your daily recap is in 10 minutes, you may want to get ready to send it!` }); });
