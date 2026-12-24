@@ -22,6 +22,7 @@
         "scopes": {
             "bot": [
                 "channels:history",
+                "channels:read",
                 "channels:write.invites",
                 "chat:write",
                 "commands",
@@ -30,6 +31,7 @@
                 "groups:write",
                 "reactions:write",
                 "usergroups:read",
+                "usergroups:write",
                 "groups:read"
             ]
         }
@@ -37,6 +39,8 @@
     "settings": {
         "event_subscriptions": {
             "bot_events": [
+                "member_joined_channel",
+                "member_left_channel",
                 "message.channels",
                 "message.groups"
             ]

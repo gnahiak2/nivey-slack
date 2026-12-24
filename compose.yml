@@ -1,0 +1,11 @@
+services:
+  nivey-slack:
+    build: .
+    container_name: nivey-slack
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config:/config
+    # Uncomment to publish the HTTP endpoint; enable only when SOCKET_MODE=false.
+    # ports:
+    #   - "3000:3000"

@@ -1,7 +1,7 @@
 {
-  "name": "novabot-slack",
+  "name": "nivey-slack",
   "version": "1.0.0",
-  "description": "Nova's personal Slack bot! :3",
+  "description": "Kaihang's personal Slack bot! :3",
   "main": "dist/index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -10,7 +10,12 @@
     "lint": "eslint ."
   },
   "keywords": [],
-  "author": "Nova",
+  "author": "Kaihang",
+  "contributors": ["Nova (https://github.com/aelithron)"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gnahiak2/nivey-slack.git"
+  },
   "type": "module",
   "license": "MIT",
   "dependencies": {

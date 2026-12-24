@@ -13,57 +13,54 @@ A command (by default `/spacetime`) lets users request to join my private channe
 People use user groups a lot in Slack personal channels. However, if people reply to a user group ping, it pings everyone again. This can quickly get annoying, so the bot will tell people to not thread on user group mentions through an ephemeral ("only visible to you") message.
 ### Automatic Threadable Messages
 Somewhat in the same vein, if anyone in a channel with the bot pings a user group and includes the thread (🧵) emoji, the bot will send a message below that can be safely threaded on. This helps make threading easier, and makes it harder for people to forget and ping the entire user group again.
+### Member Greeter
+When someone joins my channel, the bot welcomes them publicly, adds them to my user group so I can ping them, and sends them an ephemeral ("only visible to you") message with a link to my rules and an "Opt out of pings" button that removes them from the group. It also says goodbye when someone leaves. This is configured under `memberGreeter` (`channel`, `pingGroup`, and `rulesUrl`); the ping group and rules link can each be `null`, and leaving the section out or setting it to `null` disables the feature.
+### Slack ID Replies
+If anyone sends a message containing "slack id", the bot replies with their Slack user ID. This is on by default, and can be turned off with `slackIdReplies: false` in the config.
+### Heartbeat
+If the `UPPIES_PUSH_URL` environment variable is set, the bot requests that URL every 60 seconds, so an uptime monitor can tell when it stops responding.
 ## Usage
 Right now, you can use the bot in [#novabot-playground](https://hackclub.enterprise.slack.com/archives/C0ADSBWENAY) if you are in the Hack Club Slack.
 ### Self-Hosting
 Some steps on how to self host the bot!
-1. Set up an app on [Slack's API portal](https://api.slack.com/apps). You can use the manifest in [`slack-manifest.json`](https://raw.githubusercontent.com/aelithron/novabot-slack/refs/heads/main/slack-manifest.json), feel free to change it as you wish.
+1. Set up an app on [Slack's API portal](https://api.slack.com/apps). You can use the manifest in [`slack-manifest.json`](https://raw.githubusercontent.com/gnahiak2/nivey-slack/refs/heads/main/slack-manifest.json), feel free to change it as you wish. If you already have the bot installed, update the app's bot scopes and events from the manifest, reinstall it, and make sure your workspace lets the bot edit user groups.
 2. Decide if you want to use Socket Mode. It means you don't need to open a port, but it's slower and generally not recommended for production. The manifest currently has it enabled by default, though.
 3. Deploy the app, following the instructions below for your platform choice. Then, skip down to step 4. Make sure you replace the placeholders with the appropriate values from the Slack API portal.
 #### With Docker Compose
-Save the following Compose file as `compose.yml` (making sure to fill in the placeholders):
-```yaml
-services:
-  novabot-slack:
-    image: ghcr.io/aelithron/novabot-slack:latest
-    container_name: novabot-slack
-    restart: unless-stopped
-    environment:
-      SLACK_BOT_TOKEN: (insert bot token here)
-      # if not using Socket Mode (default):
-      SOCKET_MODE: false
-      SLACK_SIGNING_SECRET: (insert signing secret here)
-
-      # if using Socket Mode:
-      # SOCKET_MODE: true
-      # SLACK_APP_TOKEN: (insert app token here)
-    ports:
-      - 3000:3000 # you can remove this if using Socket Mode
-    volumes:
-      - ./config:/config
-```
+1. Clone this repository with `git clone https://github.com/gnahiak2/nivey-slack` and enter the directory.
+2. Copy `.env.example` to `.env` and fill it in with the appropriate values from the Slack API portal.
+3. Run `docker compose up -d --build` to build and start the bot.
+4. Edit `config/config.json` to match your details (this should automatically generate when you start the bot for the first time), then run `docker compose restart` to apply the changes.
 #### With `docker run`
+Build the image locally first:
+```bash
+docker build -t nivey-slack .
+```
 Run this command in your terminal if you are using Socket Mode (filling in the empty spaces):
 ```bash
 docker run -d \
-  --name novabot-slack \
+  --name nivey-slack \
   -e SLACK_BOT_TOKEN="" \
   -e SLACK_APP_TOKEN="" \
   -e SOCKET_MODE=true \
   -v "$(pwd)/config:/config" \
   --restart unless-stopped \
-  ghcr.io/aelithron/novabot-slack:latest
+  nivey-slack
 ```
 Alternatively, run this command if you are not using Socket Mode (once again, filling in the empty spaces):
 ```bash
 docker run -d \
-  --name novabot-slack \
+  --name nivey-slack \
   -e SLACK_BOT_TOKEN="" \
   -e SLACK_SIGNING_SECRET="" \
   -e SOCKET_MODE=false \
   -p 3000:3000 \
   -v "$(pwd)/config:/config" \
   --restart unless-stopped \
-  ghcr.io/aelithron/novabot-slack:latest
+  nivey-slack
 ```
+You can also optionally set `UPPIES_PUSH_URL` to a URL the bot will request every 60 seconds for uptime monitoring (add `-e UPPIES_PUSH_URL=""` to your `docker run` command above, filling in the URL).
 4. Edit the config file to match your details. This should automatically generate when you start the bot for the first time.
+
+## License
+This project is licensed under the [MIT License](LICENSE). It is forked from [novabot-slack](https://github.com/aelithron/novabot-slack) by Nova.

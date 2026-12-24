@@ -5,6 +5,8 @@ import type { Config } from "./utils/config.js";
 import * as z from "zod";
 import loadConfig from "./utils/config.js";
 import { Cron } from "croner";
+import registerMemberHandlers from "./members.js";
+import startHeartbeat from "./utils/heartbeat.js";
 
 let app: App;
 let config: z.Infer<typeof Config>;
@@ -32,6 +34,12 @@ async function startApp() {
   config = await loadConfig();
   const selfInfo = await app.client.auth.test();
   app.logger.info(`is ready as ${selfInfo.user} (${selfInfo.user_id}) :D`);
+  registerMemberHandlers(app, config);
+  if (config.slackIdReplies) app.message(/\bslack id\b/i, async ({ message, say }) => {
+    if (message.type === "message" && message.subtype === undefined && !message.bot_id && message.user) {
+      await say(`Here's your slack id: ${message.user}!`);
+    }
+  });
   app.message(async ({ message, client }) => {
     if (message.type === "message" && message.subtype === undefined && message.thread_ts) {
       const originalMsg = await client.conversations.history({ channel: message.channel, latest: message.thread_ts, inclusive: true, limit: 1 });
@@ -163,6 +171,7 @@ async function startApp() {
   });
   if (config.recaps.reminderCron) new Cron(config.recaps.reminderCron, { timezone: config.owner.timezone }, async () => { await app.client.chat.postMessage({ channel: config.owner.userID, text: `hii ${config.owner.name}! your daily recap is in 10 minutes, you may want to get ready to send it!` }); });
   if (config.recaps.cron) new Cron(config.recaps.cron, { timezone: config.owner.timezone }, async () => await dailyRecap(app));
+  startHeartbeat(app);
 }
 startApp();
 export function getApp() { return app; }

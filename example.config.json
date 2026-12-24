@@ -16,5 +16,11 @@
     "secondaryPing": "S0AEHJ45EHE"
   },
   "secondaryChannelCommand": "/spacetime",
-  "autoApproveJoinRequests": false
+  "autoApproveJoinRequests": false,
+  "memberGreeter": {
+    "channel": "C0B4W8S1N3Z",
+    "pingGroup": "S0BFYQCUVK6",
+    "rulesUrl": "https://hackclub.enterprise.slack.com/docs/T0266FRGM/F0BLFDU718Q"
+  },
+  "slackIdReplies": true
 }
