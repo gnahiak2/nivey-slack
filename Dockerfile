@@ -4,11 +4,11 @@ ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
 RUN mkdir /pnpm
 RUN apk update && apk add --no-cache libc6-compat
-RUN corepack enable && corepack prepare pnpm --activate 
+RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
 
 COPY package.json ./
 COPY pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile && pnpm add -g typescript
+RUN pnpm install --frozen-lockfile
 COPY src/ ./src/
 COPY tsconfig.json ./
 COPY example.config.json ./
