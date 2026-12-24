@@ -7,7 +7,7 @@ import { getApp } from "../index.js";
 export const Config = z.object({
   owner: z.object({
     userID: z.string(),
-    name: z.string().default("nova"),
+    name: z.string().default("kaihang"),
     email: z.string().nullable(),
     timezone: z.string()
   }),

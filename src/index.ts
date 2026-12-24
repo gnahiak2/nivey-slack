@@ -30,7 +30,7 @@ async function startApp() {
     });
   }
   await app.start();
-  app.logger.setName("novabot-slack");
+  app.logger.setName("nivey-slack");
   config = await loadConfig();
   const selfInfo = await app.client.auth.test();
   app.logger.info(`is ready as ${selfInfo.user} (${selfInfo.user_id}) :D`);
