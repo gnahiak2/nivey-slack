@@ -47,7 +47,7 @@ export default function registerMemberHandlers(app: App, config: z.infer<typeof 
   app.event("member_joined_channel", async ({ event, client, say }) => {
     if (event.channel !== channel) return;
     const userId = event.user;
-    await say(`Everyone welcome <@${userId}> to <#${channel}>! OI <@${config.owner.userID}> GET OVER HERE`);
+    await say(`A wild <@${userId}> appeared!!! OI <@${config.owner.userID}> GET OVER HERE TO CATCH THEM`);
     let added = false;
     if (pingGroup) {
       const groupId = pingGroup;
@@ -59,7 +59,7 @@ export default function registerMemberHandlers(app: App, config: z.infer<typeof 
         app.logger.error(`Error handling channel join: ${e}`);
       }
     }
-    let welcomeText = `Hi <@${userId}>! Welcome to <#${channel}>! This is where I do a lot of random stuff and whatnot. Fair warning, there will be a LOT of @channel pings.`;
+    let welcomeText = `Hi <@${userId}>! Welcome to <#${channel}>! I do a LOT of random stuff here so its pretty varied.`;
     if (rulesUrl) welcomeText += ` Please do read the rules here: <${rulesUrl}>`;
     const blocks: types.KnownBlock[] = [
       { type: "section", text: { type: "mrkdwn", text: welcomeText } }
@@ -81,7 +81,7 @@ export default function registerMemberHandlers(app: App, config: z.infer<typeof 
     await client.chat.postEphemeral({
       channel,
       user: userId,
-      text: added ? "Welcome! You've been added to the pinggroup." : "Welcome!",
+      text: added ? "Welcome! You've been added to the pg." : "Welcome!",
       blocks
     });
   });
@@ -92,7 +92,7 @@ export default function registerMemberHandlers(app: App, config: z.infer<typeof 
     const groupId = config.memberGreeter?.pingGroup;
     if (!groupId) {
       app.logger.error("Error handling opt out: no ping group is configured!");
-      await respond({ text: "⚠️ Failed to remove you from the group. Please contact an admin.", replace_original: false });
+      await respond({ text: "⚠️ Failed to remove you from the group. Please contact kaihang.", replace_original: false });
       return;
     }
     try {
@@ -101,12 +101,12 @@ export default function registerMemberHandlers(app: App, config: z.infer<typeof 
       await respond({ text: "You have successfully opted out of pings and been removed from the group.", replace_original: true });
     } catch (e) {
       app.logger.error(`Error handling opt out: ${e}`);
-      await respond({ text: "⚠️ Failed to remove you from the group. Please contact an admin.", replace_original: false });
+      await respond({ text: "⚠️ Failed to remove you from the group. Please contact kaihang.", replace_original: false });
     }
   });
 
   app.event("member_left_channel", async ({ event, say }) => {
     if (event.channel !== channel) return;
-    await say(`Bye <@${event.user}>! It was nice having you in <#${channel}>!`);
+    await say(`Bye <@${event.user}>! :c`);
   });
 }
