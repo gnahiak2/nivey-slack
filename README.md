@@ -23,7 +23,7 @@ Right now, you can use the bot in [#novabot-playground](https://hackclub.enterpr
 ### Self-Hosting
 Some steps on how to self host the bot!
 1. Set up an app on [Slack's API portal](https://api.slack.com/apps). You can use the manifest in [`slack-manifest.json`](https://raw.githubusercontent.com/gnahiak2/nivey-slack/refs/heads/main/slack-manifest.json), feel free to change it as you wish. If you already have the bot installed, update the app's bot scopes and events from the manifest, reinstall it, and make sure your workspace lets the bot edit user groups.
-2. Decide if you want to use Socket Mode. It means you don't need to open a port, but it's slower and generally not recommended for production. The manifest currently has it enabled by default, though.
+2. Decide if you want to use Socket Mode. It means you don't need to open a port, but it's slower and generally not recommended for production. The manifest currently has it enabled by default, though. Without Socket Mode, set the request URLs in Slack to `https://<your domain>/slack/nivey/events`.
 3. Deploy the app, following the instructions below for your platform choice. Then, skip down to step 4. Make sure you replace the placeholders with the appropriate values from the Slack API portal.
 #### With Docker Compose
 1. Clone this repository with `git clone https://github.com/gnahiak2/nivey-slack` and enter the directory.

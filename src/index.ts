@@ -27,7 +27,8 @@ async function startApp() {
       token: process.env.SLACK_BOT_TOKEN,
       socketMode: false,
       signingSecret: process.env.SLACK_SIGNING_SECRET,
-      port: Number.parseInt(process.env.PORT || "3000")
+      port: Number.parseInt(process.env.PORT || "3000"),
+      endpoints: ["/slack/nivey/events", "/slack/events"]
     });
   }
   await app.start();
